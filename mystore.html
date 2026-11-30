@@ -120,8 +120,48 @@ src="https://www.facebook.com/tr?id=1079131717015007&ev=PageView&noscript=1"
 
         footer { text-align: center; padding: 18px; margin-top: 40px; }
 
+        /* "Which one sounds like you?" pain cards: one per customer segment */
+        .ms-segs { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+        .ms-seg { display: flex; gap: 12px; align-items: flex-start; width: 100%; text-align: start; font: inherit; cursor: pointer;
+            background: #fff !important; border: 2px solid var(--line) !important; border-radius: 14px !important; padding: 16px 18px; color: var(--text) !important; font-weight: 400; margin: 0;
+            transition: border-color .15s, box-shadow .15s, transform .15s; }
+        .ms-segs .ms-seg:nth-child(5) { grid-column: 1 / -1; }
+        .ms-seg:hover { border-color: var(--accent) !important; filter: none; }
+        .ms-seg.on { border-color: var(--accent) !important; box-shadow: 0 8px 22px rgba(10,59,54,.14); background: #fdf3dc !important; }
+        .ms-seg .pc-ico { font-size: 28px; line-height: 1; flex: 0 0 auto; }
+        .ms-seg span.ms-q { font-size: 16px; line-height: 1.5; font-weight: 600; color: var(--ink); unicode-bidi: plaintext; }
+        .ms-seg span.ms-q::before { content: "“"; color: var(--accent); }
+        .ms-seg span.ms-q::after { content: "”"; color: var(--accent); }
+        html[lang="ar"] .ms-seg span.ms-q::before { content: "«"; }
+        html[lang="ar"] .ms-seg span.ms-q::after { content: "»"; }
+        .ms-ans { margin: 16px 0 0; background: #fff; border: 1px solid var(--line); border-top: 5px solid var(--accent); border-radius: 14px; padding: 20px 22px;
+            scroll-margin-top: 16px; animation: msIn .25s ease-out; }
+        .ms-ans[hidden] { display: none; }
+        .ms-ans h3 { margin: 0 0 10px; font-size: 20px; color: var(--ink); unicode-bidi: plaintext; }
+        .ms-ans ul { margin: 0 0 14px; padding: 0; list-style: none; }
+        .ms-ans li { font-size: 16px; line-height: 1.5; padding: 6px 0; }
+        .ms-ans li::before { content: "✅ "; }
+        .ms-ans p.ms-save { margin: 0 0 12px; font-size: 16px; font-weight: 600; color: var(--ink); background: #fdf3dc; border-radius: 10px; padding: 10px 14px; }
+        .ms-ans a.pc-more { color: var(--link); font-weight: 600; }
+        @keyframes msIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+        /* Try button that follows the visitor down the page */
+        .ms-sticky { position: fixed; left: 0; right: 0; bottom: 0; z-index: 90; background: rgba(10,70,64,.97); color: var(--on-primary);
+            display: flex; align-items: center; justify-content: center; gap: 14px; padding: 8px 16px calc(8px + env(safe-area-inset-bottom));
+            box-shadow: 0 -6px 20px rgba(0,0,0,.18); transform: translateY(110%); transition: transform .3s ease; }
+        .ms-sticky.show { transform: none; }
+        .ms-sticky a.download-btn { margin: 0 !important; padding: 11px 22px !important; font-weight: 700; font-size: 16px !important; }
+        .ms-sticky span { font-size: 13px; opacity: .85; unicode-bidi: plaintext; }
+        body { padding-bottom: 70px; }
+
+        /* Country picker for the prices */
+        .ms-country { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: 0 0 12px; font-size: 14px; color: var(--muted); }
+        html[lang="ar"] .ms-seg, html[lang="ar"] .ms-ans p, html[lang="ar"] .pc-plan ul, html[lang="ar"] .ms-country, html[lang="ar"] .ms-sticky { direction: rtl; text-align: right; }
+        .ms-country select { font: inherit; font-size: 15px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--ink); max-width: 100%; }
+
         @media (max-width: 760px) {
-            .pc-cards, .pc-plans, .pc-pics { grid-template-columns: 1fr; }
+            .pc-cards, .pc-plans, .pc-pics, .ms-segs { grid-template-columns: 1fr; }
+            .ms-sticky span { display: none; }
             .pc-steps { grid-template-columns: 1fr 1fr; }
             .pc-hero h1 { font-size: 27px; }
             .pc-hero-in { flex-direction: column; gap: 6px; }
@@ -144,7 +184,7 @@ src="https://www.facebook.com/tr?id=1079131717015007&ev=PageView&noscript=1"
     <p class="pc-badge" data-centered="1"
        data-en="💻 Windows PC · Android tablet · Android phone"
        data-fr="💻 PC Windows · tablette Android · téléphone Android"
-       data-ar="💻 حاسوب ويندوز · لوحة أندرويد · هاتف أندرويد">💻 Windows PC · Android tablet · Android phone</p>
+       data-ar="💻 حاسوب ويندوز · جهاز لوحي أندرويد · هاتف أندرويد">💻 Windows PC · Android tablet · Android phone</p>
     <h1 data-centered="1"
         data-en="Your shop, clear at a glance. &lt;span class=&quot;pc-accent&quot;&gt;No more notebooks.&lt;/span&gt;"
         data-fr="Votre magasin, clair d'un coup d'œil. &lt;span class=&quot;pc-accent&quot;&gt;Fini les cahiers.&lt;/span&gt;"
@@ -154,10 +194,10 @@ src="https://www.facebook.com/tr?id=1079131717015007&ev=PageView&noscript=1"
     <p class="pc-lead" data-centered="1"
        data-en="My Store is an easy point of sale for small shops, on the PC, tablet or phone you already have. See your real profit, who owes you money, and what is running out, even when you are away from the shop."
        data-fr="My Store est une caisse simple pour les petits magasins, sur le PC, la tablette ou le téléphone que vous avez déjà. Voyez votre vrai bénéfice, qui vous doit de l'argent et ce qui va manquer, même loin du magasin."
-       data-ar="«متجري» نظام كاشير سهل للمحلات الصغيرة، على الحاسوب أو اللوحة أو الهاتف الذي تملكه. اعرف ربحك الحقيقي، ومن عليه دين لك، وما الذي سينفد من المخزون، حتى وأنت بعيد عن المحل.">
+       data-ar="«متجري» نظام كاشير سهل للمحلات الصغيرة، على الحاسوب أو الجهاز اللوحي أو الهاتف الذي تملكه. اعرف ربحك الحقيقي، وديونك وديون زبنائك، وما الذي سينفد من المخزون، حتى وأنت بعيد عن المحل.">
         My Store is an easy point of sale for small shops, on the PC, tablet or phone you already have. See your real profit, who owes you money, and what is running out, even when you are away from the shop.
     </p>
-    <div class="pc-ctas">
+    <div class="pc-ctas" id="ms-hero-ctas">
         <a class="download-btn pc-dl" href="download.html" data-src="ms_hero"
            data-en="Try My Store free" data-fr="Essayer My Store gratuitement" data-ar="جرّب تطبيق متجري مجانًا">Try My Store free</a>
         <a class="pc-ghost" href="#how"
@@ -173,6 +213,158 @@ src="https://www.facebook.com/tr?id=1079131717015007&ev=PageView&noscript=1"
 </section>
 
 <main class="pc-wrap">
+
+    <!-- Which one sounds like you? One card per customer segment (BMC); ?seg=profit|staff|price|online|products opens one -->
+    <section class="pc-section" id="ms-you">
+        <h2 data-centered="1" data-en="Which one sounds like you?" data-fr="Laquelle vous ressemble ?" data-ar="أي جملة تشبه حالك؟">Which one sounds like you?</h2>
+        <p class="pc-sub" data-centered="1"
+           data-en="Pick one and see how My Store helps you."
+           data-fr="Choisissez-en une et voyez comment My Store vous aide."
+           data-ar="اختر جملة، وسنريك كيف يساعدك «متجري».">Pick one and see how My Store helps you.</p>
+        <div class="ms-segs">
+            <button type="button" class="ms-seg" data-seg="profit"><span class="pc-ico">📒</span>
+                <span class="ms-q" data-en="I'm tired of writing everything down in notebooks, and at the end of the month I don't even know how much I earned."
+                      data-fr="J'en ai assez de tout noter dans des cahiers, et à la fin du mois je ne sais même pas combien j'ai gagné."
+                      data-ar="تعبت من تسجيل كل شيء في الدفاتر، وفي آخر الشهر لا أعرف حتى كم ربحت.">I'm tired of writing everything down in notebooks, and at the end of the month I don't even know how much I earned.</span></button>
+            <button type="button" class="ms-seg" data-seg="staff"><span class="pc-ico">👀</span>
+                <span class="ms-q" data-en="I've hired staff to run the shop for me, and I'm not comfortable with how they run it."
+                      data-fr="J'ai embauché des employés pour tenir le magasin à ma place, et je ne suis pas tranquille sur leur façon de le gérer."
+                      data-ar="عيّنت عمالًا يديرون المحل نيابة عني، ولست مطمئنًا لطريقة تسييرهم له.">I've hired staff to run the shop for me, and I'm not comfortable with how they run it.</span></button>
+            <button type="button" class="ms-seg" data-seg="price"><span class="pc-ico">💸</span>
+                <span class="ms-q" data-en="I want a POS system to run my shop, but the machine and the software together cost far too much."
+                      data-fr="Je veux une caisse pour gérer mon magasin, mais l'appareil et le logiciel ensemble coûtent bien trop cher."
+                      data-ar="أريد نظام كاشير لتسيير محلي، لكن ثمن الجهاز والبرنامج معًا غالٍ جدًا.">I want a POS system to run my shop, but the machine and the software together cost far too much.</span></button>
+            <button type="button" class="ms-seg" data-seg="online"><span class="pc-ico">🛍️</span>
+                <span class="ms-q" data-en="I want an online shop where my customers see my products and prices and send me their orders on WhatsApp."
+                      data-fr="Je veux une boutique en ligne où mes clients voient mes produits et mes prix et m'envoient leurs commandes sur WhatsApp."
+                      data-ar="أريد متجرًا إلكترونيًا يرى فيه زبنائي سلعي وأثمنتها، ويرسلون لي طلبياتهم عبر واتساب.">I want an online shop where my customers see my products and prices and send me their orders on WhatsApp.</span></button>
+            <button type="button" class="ms-seg" data-seg="products"><span class="pc-ico">📷</span>
+                <span class="ms-q" data-en="I have far too many products, and I don't have the time to enter them all into the app."
+                      data-fr="J'ai beaucoup trop de produits, et je n'ai pas le temps de tous les saisir dans l'application."
+                      data-ar="منتجاتي كثيرة جدًا، ولا أجد الوقت لإدخالها كلها في التطبيق.">I have far too many products, and I don't have the time to enter them all into the app.</span></button>
+        </div>
+
+        <div class="ms-ans" data-seg="profit" hidden>
+            <h3 data-en="My Store works out your real profit with every sale."
+                data-fr="My Store calcule votre vrai bénéfice à chaque vente."
+                data-ar="«متجري» يحسب ربحك الحقيقي مع كل عملية بيع.">My Store works out your real profit with every sale.</h3>
+            <ul>
+                <li data-en="Record sales and purchases with a tap or a barcode scan, no notebooks."
+                    data-fr="Enregistrez ventes et achats d'un geste ou en scannant le code-barres, sans cahier."
+                    data-ar="تسجّل البيع والشراء بلمسة أو بمسح الباركود، بدون دفاتر.">Record sales and purchases with a tap or a barcode scan, no notebooks.</li>
+                <li data-en="Daily and monthly profit reports, ready any time."
+                    data-fr="Les rapports de bénéfice du jour et du mois, prêts à tout moment."
+                    data-ar="تقارير الربح اليومية والشهرية جاهزة في أي وقت.">Daily and monthly profit reports, ready any time.</li>
+                <li data-en="Know what you owe your suppliers and what your customers owe you, at any moment."
+                    data-fr="Connaissez vos dettes envers les fournisseurs et celles de vos clients, à tout moment."
+                    data-ar="تعرف ديونك للموردين وديون زبنائك في أي لحظة.">Know what you owe your suppliers and what your customers owe you, at any moment.</li>
+            </ul>
+            <p class="ms-save" data-en="💰 Despite its rich features, My Store's price is low, and at the same time it saves you a lot of expenses. &lt;a class=&quot;pc-more&quot; href=&quot;#prices&quot;&gt;See the prices&lt;/a&gt;"
+               data-fr="💰 Malgré ses fonctions avancées, le prix de My Store est bas, et en même temps il vous évite beaucoup de dépenses. &lt;a class=&quot;pc-more&quot; href=&quot;#prices&quot;&gt;Voir les prix&lt;/a&gt;"
+               data-ar="💰 سعر تطبيق «متجري» منخفض رغم مواصفاته العالية، وفي الوقت نفسه يوفّر عليك الكثير من النفقات. &lt;a class=&quot;pc-more&quot; href=&quot;#prices&quot;&gt;اطّلع على الأسعار&lt;/a&gt;">💰 Despite its rich features, My Store's price is low, and at the same time it saves you a lot of expenses. <a class="pc-more" href="#prices">See the prices</a></p>
+            <p class="ms-save" data-en="🔄 Ongoing follow-up: we keep improving the app, and every new update reaches you."
+               data-fr="🔄 Un suivi permanent : nous améliorons l'application en continu, et chaque nouvelle mise à jour vous parvient."
+               data-ar="🔄 متابعة دائمة: نطوّر التطبيق باستمرار، وتصلك كل التحديثات الجديدة.">🔄 Ongoing follow-up: we keep improving the app, and every new update reaches you.</p>
+        </div>
+        <div class="ms-ans" data-seg="staff" hidden>
+            <h3 data-en="Watch your shop from your phone while you're away."
+                data-fr="Surveillez votre magasin depuis votre téléphone, même loin."
+                data-ar="راقب محلك من هاتفك وأنت بعيد عنه.">Watch your shop from your phone while you're away.</h3>
+            <ul>
+                <li data-en="Each worker opens their shift under their own name; you see their sales and what's in the cash drawer."
+                    data-fr="Chaque employé ouvre son service à son nom ; vous voyez ses ventes et ce qu'il y a dans la caisse."
+                    data-ar="كل عامل يفتح ورديته باسمه، وترى مبيعاته وما في الصندوق.">Each worker opens their shift under their own name; you see their sales and what's in the cash drawer.</li>
+                <li data-en="Sales and stock reports reach your phone wherever you are."
+                    data-fr="Les rapports de ventes et de stock arrivent sur votre téléphone, où que vous soyez."
+                    data-ar="تقارير المبيعات والمخزون تصلك على هاتفك أينما كنت.">Sales and stock reports reach your phone wherever you are.</li>
+                <li data-en="Spot damaged or missing goods before the losses pile up."
+                    data-fr="Repérez les produits abîmés ou manquants avant que les pertes s'accumulent."
+                    data-ar="تعرف السلع التالفة أو الناقصة قبل أن تتراكم الخسارة.">Spot damaged or missing goods before the losses pile up.</li>
+            </ul>
+            <p class="ms-save" data-en="💰 Despite its rich features, My Store's price is low, and at the same time it saves you a lot of expenses. &lt;a class=&quot;pc-more&quot; href=&quot;#prices&quot;&gt;See the prices&lt;/a&gt;"
+               data-fr="💰 Malgré ses fonctions avancées, le prix de My Store est bas, et en même temps il vous évite beaucoup de dépenses. &lt;a class=&quot;pc-more&quot; href=&quot;#prices&quot;&gt;Voir les prix&lt;/a&gt;"
+               data-ar="💰 سعر تطبيق «متجري» منخفض رغم مواصفاته العالية، وفي الوقت نفسه يوفّر عليك الكثير من النفقات. &lt;a class=&quot;pc-more&quot; href=&quot;#prices&quot;&gt;اطّلع على الأسعار&lt;/a&gt;">💰 Despite its rich features, My Store's price is low, and at the same time it saves you a lot of expenses. <a class="pc-more" href="#prices">See the prices</a></p>
+            <p class="ms-save" data-en="🔄 Ongoing follow-up: we keep improving the app, and every new update reaches you."
+               data-fr="🔄 Un suivi permanent : nous améliorons l'application en continu, et chaque nouvelle mise à jour vous parvient."
+               data-ar="🔄 متابعة دائمة: نطوّر التطبيق باستمرار، وتصلك كل التحديثات الجديدة.">🔄 Ongoing follow-up: we keep improving the app, and every new update reaches you.</p>
+        </div>
+        <div class="ms-ans" data-seg="price" hidden>
+            <h3 data-en="No new machine needed: My Store runs on the PC, tablet or phone you already own."
+                data-fr="Pas besoin d'un nouvel appareil : My Store fonctionne sur le PC, la tablette ou le téléphone que vous avez déjà."
+                data-ar="لا حاجة لجهاز جديد: «متجري» يعمل على الحاسوب أو الجهاز اللوحي أو الهاتف الذي تملكه.">No new machine needed: My Store runs on the PC, tablet or phone you already own.</h3>
+            <ul>
+                <li data-en="Try it free for 15 days, no bank card needed."
+                    data-fr="Essayez-le 15 jours gratuitement, sans carte bancaire."
+                    data-ar="جرّبه 15 يومًا مجانًا، بدون بطاقة بنكية.">Try it free for 15 days, no bank card needed.</li>
+                <li data-en="A low subscription, or pay once for life. &lt;a class=&quot;pc-more&quot; href=&quot;#prices&quot;&gt;See the prices&lt;/a&gt;"
+                    data-fr="Un petit abonnement, ou un seul paiement à vie. &lt;a class=&quot;pc-more&quot; href=&quot;#prices&quot;&gt;Voir les prix&lt;/a&gt;"
+                    data-ar="اشتراك منخفض، أو دفعة واحدة مدى الحياة. &lt;a class=&quot;pc-more&quot; href=&quot;#prices&quot;&gt;اطّلع على الأسعار&lt;/a&gt;">A low subscription, or pay once for life. <a class="pc-more" href="#prices">See the prices</a></li>
+                <li data-en="Everything a shop needs: sales, purchases, stock and reports, made easy."
+                    data-fr="Tout ce dont un magasin a besoin : ventes, achats, stock et rapports, en toute simplicité."
+                    data-ar="كل ما يحتاجه المحل: البيع والشراء والمخزون والتقارير، بطريقة سهلة.">Everything a shop needs: sales, purchases, stock and reports, made easy.</li>
+            </ul>
+            <p class="ms-save" data-en="💰 Despite its rich features, My Store's price is low, and at the same time it saves you a lot of expenses. &lt;a class=&quot;pc-more&quot; href=&quot;#prices&quot;&gt;See the prices&lt;/a&gt;"
+               data-fr="💰 Malgré ses fonctions avancées, le prix de My Store est bas, et en même temps il vous évite beaucoup de dépenses. &lt;a class=&quot;pc-more&quot; href=&quot;#prices&quot;&gt;Voir les prix&lt;/a&gt;"
+               data-ar="💰 سعر تطبيق «متجري» منخفض رغم مواصفاته العالية، وفي الوقت نفسه يوفّر عليك الكثير من النفقات. &lt;a class=&quot;pc-more&quot; href=&quot;#prices&quot;&gt;اطّلع على الأسعار&lt;/a&gt;">💰 Despite its rich features, My Store's price is low, and at the same time it saves you a lot of expenses. <a class="pc-more" href="#prices">See the prices</a></p>
+            <p class="ms-save" data-en="🔄 Ongoing follow-up: we keep improving the app, and every new update reaches you."
+               data-fr="🔄 Un suivi permanent : nous améliorons l'application en continu, et chaque nouvelle mise à jour vous parvient."
+               data-ar="🔄 متابعة دائمة: نطوّر التطبيق باستمرار، وتصلك كل التحديثات الجديدة.">🔄 Ongoing follow-up: we keep improving the app, and every new update reaches you.</p>
+        </div>
+        <div class="ms-ans" data-seg="online" hidden>
+            <h3 data-en="A free online shop built from your products in My Store."
+                data-fr="Une boutique en ligne gratuite, créée à partir de vos produits dans My Store."
+                data-ar="متجر إلكتروني مجاني من سلعك في «متجري».">A free online shop built from your products in My Store.</h3>
+            <ul>
+                <li data-en="A link with your products' pictures and prices, to share on WhatsApp, Facebook and Status."
+                    data-fr="Un lien avec les photos et les prix de vos produits, à partager sur WhatsApp, Facebook et en statut."
+                    data-ar="رابط فيه صور سلعك وأثمنتها، تشاركه على واتساب وفيسبوك والحالة.">A link with your products' pictures and prices, to share on WhatsApp, Facebook and Status.</li>
+                <li data-en="Create offers and bundles with discounts."
+                    data-fr="Créez des offres et des lots avec remises."
+                    data-ar="أنشئ عروضًا وباقات بتخفيضات.">Create offers and bundles with discounts.</li>
+                <li data-en="Paste the customer's order into the sale screen and it comes straight off the stock."
+                    data-fr="Collez la commande du client dans l'écran de vente : elle sort directement du stock."
+                    data-ar="الصق طلبية الزبون في شاشة البيع، فتنقص من المخزون مباشرة.">Paste the customer's order into the sale screen and it comes straight off the stock.</li>
+            </ul>
+            <p class="ms-save" data-en="💰 Despite its rich features, My Store's price is low, and at the same time it saves you a lot of expenses. &lt;a class=&quot;pc-more&quot; href=&quot;#prices&quot;&gt;See the prices&lt;/a&gt;"
+               data-fr="💰 Malgré ses fonctions avancées, le prix de My Store est bas, et en même temps il vous évite beaucoup de dépenses. &lt;a class=&quot;pc-more&quot; href=&quot;#prices&quot;&gt;Voir les prix&lt;/a&gt;"
+               data-ar="💰 سعر تطبيق «متجري» منخفض رغم مواصفاته العالية، وفي الوقت نفسه يوفّر عليك الكثير من النفقات. &lt;a class=&quot;pc-more&quot; href=&quot;#prices&quot;&gt;اطّلع على الأسعار&lt;/a&gt;">💰 Despite its rich features, My Store's price is low, and at the same time it saves you a lot of expenses. <a class="pc-more" href="#prices">See the prices</a></p>
+            <p class="ms-save" data-en="🔄 Ongoing follow-up: we keep improving the app, and every new update reaches you."
+               data-fr="🔄 Un suivi permanent : nous améliorons l'application en continu, et chaque nouvelle mise à jour vous parvient."
+               data-ar="🔄 متابعة دائمة: نطوّر التطبيق باستمرار، وتصلك كل التحديثات الجديدة.">🔄 Ongoing follow-up: we keep improving the app, and every new update reaches you.</p>
+        </div>
+        <div class="ms-ans" data-seg="products" hidden>
+            <h3 data-en="Don't type your products, scan them with your phone."
+                data-fr="Ne tapez pas vos produits, scannez-les avec votre téléphone."
+                data-ar="لا تكتب منتجاتك، امسحها بهاتفك.">Don't type your products, scan them with your phone.</h3>
+            <ul>
+                <li data-en="Our advice: don't start with My Store. Start with our other app, productsCount, which makes entering your product details much easier."
+                    data-fr="Notre conseil : ne commencez pas par My Store, commencez par notre autre application, productsCount, qui vous facilite la saisie des informations de vos produits."
+                    data-ar="نقترح ألا تبدأ بتطبيق «متجري»، بل ابدأ بتطبيقنا الآخر productsCount، لأنه يسهّل عليك إدخال معلومات منتجاتك.">Our advice: don't start with My Store. Start with our other app, productsCount, which makes entering your product details much easier.</li>
+                <li data-en="With the productsCount app, scan each product's barcode with your phone's camera: a few seconds per product."
+                    data-fr="Avec l'application productsCount, scannez le code-barres de chaque produit avec l'appareil photo du téléphone : quelques secondes par produit."
+                    data-ar="مع تطبيق productsCount، امسح باركود كل منتج بكاميرا الهاتف: بضع ثوانٍ لكل منتج.">With the productsCount app, scan each product's barcode with your phone's camera: a few seconds per product.</li>
+                <li data-en="For many food and grocery products, the name and size fill in automatically; you only add the price and quantity."
+                    data-fr="Pour beaucoup de produits alimentaires et d'épicerie, le nom et la taille se remplissent tout seuls ; vous ajoutez seulement le prix et la quantité."
+                    data-ar="بالنسبة لكثير من المواد الغذائية ومنتجات البقالة، يمتلئ الاسم والحجم تلقائيًا، وتضيف أنت السعر والكمية فقط.">For many food and grocery products, the name and size fill in automatically; you only add the price and quantity.</li>
+                <li data-en="Products without a barcode are welcome too: type their details once and the app keeps them."
+                    data-fr="Les produits sans code-barres sont acceptés aussi : saisissez leurs informations une seule fois, l'application les garde."
+                    data-ar="المنتجات التي ليس لها باركود مقبولة أيضًا: تكتب معلوماتها يدويًا مرة واحدة، ويحفظها التطبيق.">Products without a barcode are welcome too: type their details once and the app keeps them.</li>
+                <li data-en="Do it bit by bit in quiet moments, or hand the phone to a worker."
+                    data-fr="Faites-le petit à petit aux heures calmes, ou confiez le téléphone à un employé."
+                    data-ar="قم بذلك تدريجيًا في أوقات الهدوء، أو سلّم الهاتف لأحد العاملين.">Do it bit by bit in quiet moments, or hand the phone to a worker.</li>
+                <li data-en="productsCount shows you your quantities and the value of your whole shop's stock. To keep it correct, subtract what you sell in the meantime. When all your products are in, move them to My Store and start working with it straight away as a full POS. productsCount is free; moving the data into the My Store app costs a small fee."
+                    data-fr="productsCount vous montre vos quantités et la valeur du stock de tout votre magasin. Pour que ce soit juste, retirez ce que vous vendez entre-temps. Quand tous vos produits sont saisis, transférez-les dans My Store et commencez tout de suite à l'utiliser comme une caisse complète. productsCount est gratuit ; le transfert des informations vers l'application My Store demande un petit montant."
+                    data-ar="يبيّن لك productsCount كميات سلعك وقيمة مخزون محلك كاملًا. وكي تبقى المعلومات صحيحة، اطرح من الكميات ما تبيعه أثناء ذلك. وعندما تنتهي من تسجيل كل منتجاتك، انقلها إلى تطبيق «متجري» لتبدأ العمل به مباشرة كنظام كاشير كامل. تطبيق productsCount مجاني، أما نقل المعلومات إلى تطبيق «متجري» فيتطلب مبلغًا بسيطًا.">productsCount shows you your quantities and the value of your whole shop's stock. To keep it correct, subtract what you sell in the meantime. When all your products are in, move them to My Store and start working with it straight away as a full POS. productsCount is free; moving the data into the My Store app costs a small fee.</li>
+            </ul>
+            <p class="ms-save" data-en="💰 Despite its rich features, My Store's price is low, and at the same time it saves you a lot of expenses. &lt;a class=&quot;pc-more&quot; href=&quot;#prices&quot;&gt;See the prices&lt;/a&gt;"
+               data-fr="💰 Malgré ses fonctions avancées, le prix de My Store est bas, et en même temps il vous évite beaucoup de dépenses. &lt;a class=&quot;pc-more&quot; href=&quot;#prices&quot;&gt;Voir les prix&lt;/a&gt;"
+               data-ar="💰 سعر تطبيق «متجري» منخفض رغم مواصفاته العالية، وفي الوقت نفسه يوفّر عليك الكثير من النفقات. &lt;a class=&quot;pc-more&quot; href=&quot;#prices&quot;&gt;اطّلع على الأسعار&lt;/a&gt;">💰 Despite its rich features, My Store's price is low, and at the same time it saves you a lot of expenses. <a class="pc-more" href="#prices">See the prices</a></p>
+            <p class="ms-save" data-en="🔄 Ongoing follow-up: we keep improving the app, and every new update reaches you."
+               data-fr="🔄 Un suivi permanent : nous améliorons l'application en continu, et chaque nouvelle mise à jour vous parvient."
+               data-ar="🔄 متابعة دائمة: نطوّر التطبيق باستمرار، وتصلك كل التحديثات الجديدة.">🔄 Ongoing follow-up: we keep improving the app, and every new update reaches you.</p>
+            <p style="margin:0"><a class="pc-more" href="productscount.html" data-en="See productsCount →" data-fr="Découvrir productsCount →" data-ar="اكتشف productsCount ←">See productsCount →</a></p>
+        </div>
+    </section>
 
     <!-- 5-minute tour of the app (Arabic voice, shown in every language) -->
     <section class="pc-section pc-video" id="ms-video">
@@ -222,7 +414,7 @@ src="https://www.facebook.com/tr?id=1079131717015007&ev=PageView&noscript=1"
             </div>
             <div class="pc-card">
                 <div class="pc-ico">📒</div>
-                <h3 data-en="Who owes you" data-fr="Qui vous doit" data-ar="من عليه دين لك">Who owes you</h3>
+                <h3 data-en="Your debts and your customers' debts" data-fr="Vos dettes et celles de vos clients" data-ar="ديونك وديون زبنائك">Your debts and your customers' debts</h3>
                 <p data-en="Each customer's credit with name, amount and date, and what you owe your suppliers. No more arguments over a notebook."
                    data-fr="Le crédit de chaque client avec nom, montant et date, et ce que vous devez à vos fournisseurs. Fini les disputes autour d'un cahier."
                    data-ar="دين كل زبون بالاسم والمبلغ والتاريخ، وما عليك لمورّديك. لا مزيد من الخلافات حول الدفتر.">
@@ -316,7 +508,7 @@ src="https://www.facebook.com/tr?id=1079131717015007&ev=PageView&noscript=1"
     </section>
 
     <!-- Trial and plans -->
-    <section class="pc-section">
+    <section class="pc-section" id="prices" style="scroll-margin-top:16px">
         <h2 data-centered="1" data-en="Free trial, then the plan that suits you" data-fr="Essai gratuit, puis la formule qui vous convient" data-ar="تجربة مجانية، ثم الاشتراك الذي يناسبك">Free trial, then the plan that suits you</h2>
         <p class="pc-sub" data-centered="1"
            data-en="Every feature is in every plan. Prices depend on your country."
@@ -336,20 +528,22 @@ src="https://www.facebook.com/tr?id=1079131717015007&ev=PageView&noscript=1"
             </div>
             <div class="pc-plan pc-paid">
                 <h3 data-en="After the trial" data-fr="Après l'essai" data-ar="بعد التجربة">After the trial</h3>
-                <p class="pc-plan-tag" data-en="Prices for Morocco" data-fr="Prix pour le Maroc" data-ar="الأسعار في المغرب">Prices for Morocco</p>
+                <!-- Country guessed from the device's time zone (no lookup); the visitor can change it. Same country lists as lib/services/userSpecifics.dart. -->
+                <label class="ms-country"><span data-en="Prices for:" data-fr="Prix pour :" data-ar="الأسعار في:">Prices for:</span>
+                    <select id="ms-country"></select></label>
                 <ul>
-                    <li data-en="📅 Monthly: $4.99" data-fr="📅 Mensuel : 4,99 $" data-ar="📅 شهري: 4.99 $">📅 Monthly: $4.99</li>
-                    <li data-en="🗓️ Yearly: $38.99" data-fr="🗓️ Annuel : 38,99 $" data-ar="🗓️ سنوي: 38.99 $">🗓️ Yearly: $38.99</li>
-                    <li data-en="♾️ Lifetime, pay once: $75.99" data-fr="♾️ À vie, payé une fois : 75,99 $" data-ar="♾️ مدى الحياة، دفعة واحدة: 75.99 $">♾️ Lifetime, pay once: $75.99</li>
+                    <li><span data-en="📅 Monthly:" data-fr="📅 Mensuel :" data-ar="📅 شهري:">📅 Monthly:</span> <strong class="ms-price" data-k="m">$4.99</strong></li>
+                    <li><span data-en="🗓️ Yearly:" data-fr="🗓️ Annuel :" data-ar="🗓️ سنوي:">🗓️ Yearly:</span> <strong class="ms-price" data-k="y">$38.99</strong></li>
+                    <li><span data-en="♾️ Lifetime, pay once:" data-fr="♾️ À vie, payé une fois :" data-ar="♾️ مدى الحياة، دفعة واحدة:">♾️ Lifetime, pay once:</span> <strong class="ms-price" data-k="l">$75.99</strong></li>
                     <li data-en="💳 Pay by card, or without a card" data-fr="💳 Paiement par carte, ou sans carte" data-ar="💳 الدفع بالبطاقة أو بدون بطاقة">💳 Pay by card, or without a card</li>
                 </ul>
             </div>
         </div>
         <p class="pc-note" data-centered="1"
-           data-en="Outside Morocco? &lt;a href=&quot;prices.html&quot;&gt;See the prices for your country&lt;/a&gt;."
-           data-fr="Hors du Maroc ? &lt;a href=&quot;prices.html&quot;&gt;Voir les prix pour votre pays&lt;/a&gt;."
-           data-ar="خارج المغرب؟ &lt;a href=&quot;prices.html&quot;&gt;اطّلع على الأسعار في بلدك&lt;/a&gt;.">
-            Outside Morocco? <a href="prices.html">See the prices for your country</a>.
+           data-en="Prices in US dollars, taxes included. The app shows you the exact price before you pay. &lt;a href=&quot;prices.html&quot;&gt;All prices&lt;/a&gt;"
+           data-fr="Prix en dollars US, taxes comprises. L'application vous montre le prix exact avant le paiement. &lt;a href=&quot;prices.html&quot;&gt;Tous les prix&lt;/a&gt;"
+           data-ar="الأسعار بالدولار الأمريكي وتشمل الضرائب. يعرض عليك التطبيق السعر الدقيق قبل الدفع. &lt;a href=&quot;prices.html&quot;&gt;كل الأسعار&lt;/a&gt;">
+            Prices in US dollars, taxes included. The app shows you the exact price before you pay. <a href="prices.html">All prices</a>
         </p>
     </section>
 
@@ -360,7 +554,7 @@ src="https://www.facebook.com/tr?id=1079131717015007&ev=PageView&noscript=1"
             <summary data-en="Do I need to buy a POS terminal?" data-fr="Faut-il acheter une caisse ?" data-ar="هل يجب أن أشتري جهاز كاشير؟">Do I need to buy a POS terminal?</summary>
             <p data-en="No. My Store runs on a Windows PC or laptop, or an Android tablet (7 inches or more) as a full cash register. A barcode scanner and a receipt printer work with it, but you can add them whenever you like."
                data-fr="Non. My Store fonctionne comme une caisse complète sur un PC ou portable Windows, ou une tablette Android (7 pouces ou plus). Un lecteur de codes-barres et une imprimante de tickets fonctionnent avec, mais vous pouvez les ajouter quand vous voulez."
-               data-ar="لا. يعمل «متجري» كنظام كاشير كامل على حاسوب أو لابتوب بنظام ويندوز، أو على لوحة أندرويد (7 بوصات أو أكثر). قارئ الباركود وطابعة الفواتير يعملان معه، ويمكنك إضافتهما متى شئت.">
+               data-ar="لا. يعمل «متجري» كنظام كاشير كامل على حاسوب أو لابتوب بنظام ويندوز، أو على جهاز لوحي أندرويد (7 بوصات أو أكثر). قارئ الباركود وطابعة الفواتير يعملان معه، ويمكنك إضافتهما متى شئت.">
                 No. My Store runs on a Windows PC or laptop, or an Android tablet (7 inches or more) as a full cash register. A barcode scanner and a receipt printer work with it, but you can add them whenever you like.
             </p>
         </details>
@@ -368,7 +562,7 @@ src="https://www.facebook.com/tr?id=1079131717015007&ev=PageView&noscript=1"
             <summary data-en="What does it do on a phone?" data-fr="Que fait-il sur un téléphone ?" data-ar="ماذا يفعل على الهاتف؟">What does it do on a phone?</summary>
             <p data-en="On an Android phone you can sell, and you can also follow your shop from afar: the sales, profit, debts and the shift's cash recorded on the shop's PC or tablet."
                data-fr="Sur un téléphone Android, vous pouvez vendre, et aussi suivre votre magasin à distance : les ventes, le bénéfice, les dettes et la caisse du service enregistrés sur le PC ou la tablette du magasin."
-               data-ar="على هاتف أندرويد يمكنك البيع، ويمكنك أيضًا متابعة محلك عن بُعد: المبيعات والأرباح والديون ومال الوردية المسجلة على حاسوب المحل أو لوحته.">
+               data-ar="على هاتف أندرويد يمكنك البيع، ويمكنك أيضًا متابعة محلك عن بُعد: المبيعات والأرباح والديون ومال الوردية المسجلة على حاسوب المحل أو جهازه اللوحي.">
                 On an Android phone you can sell, and you can also follow your shop from afar: the sales, profit, debts and the shift's cash recorded on the shop's PC or tablet.
             </p>
         </details>
@@ -384,7 +578,7 @@ src="https://www.facebook.com/tr?id=1079131717015007&ev=PageView&noscript=1"
             <summary data-en="Is my data safe if my PC breaks?" data-fr="Mes données sont-elles en sécurité si mon PC tombe en panne ?" data-ar="هل بياناتي في أمان إذا تعطل حاسوبي؟">Is my data safe if my PC breaks?</summary>
             <p data-en="Your shop is backed up to the cloud in your account. On a new PC or tablet, sign in with the same account and your shop comes back, products and pictures included."
                data-fr="Votre magasin est sauvegardé dans le cloud, dans votre compte. Sur un nouveau PC ou une nouvelle tablette, connectez-vous avec le même compte et votre magasin revient, produits et photos compris."
-               data-ar="يُحفظ محلك في السحابة ضمن حسابك. على حاسوب أو لوحة جديدة، سجّل الدخول بنفس الحساب فيعود محلك كما هو، بما في ذلك المنتجات وصورها.">
+               data-ar="يُحفظ محلك في السحابة ضمن حسابك. على حاسوب أو جهاز لوحي جديد، سجّل الدخول بنفس الحساب فيعود محلك كما هو، بما في ذلك المنتجات وصورها.">
                 Your shop is backed up to the cloud in your account. On a new PC or tablet, sign in with the same account and your shop comes back, products and pictures included.
             </p>
         </details>
@@ -407,7 +601,7 @@ src="https://www.facebook.com/tr?id=1079131717015007&ev=PageView&noscript=1"
     </section>
 
     <!-- Final call to action -->
-    <section class="pc-final">
+    <section class="pc-final" id="ms-final">
         <h2 data-centered="1" data-en="See your shop clearly, starting today" data-fr="Voyez clair dans votre magasin dès aujourd'hui" data-ar="شاهد محلك بوضوح ابتداءً من اليوم">See your shop clearly, starting today</h2>
         <p data-centered="1" data-en="Try My Store free for 15 days on the device you already have."
            data-fr="Essayez My Store gratuitement pendant 15 jours sur l'appareil que vous avez déjà."
@@ -423,6 +617,12 @@ src="https://www.facebook.com/tr?id=1079131717015007&ev=PageView&noscript=1"
     </section>
 
 </main>
+
+<div class="ms-sticky" id="ms-sticky">
+    <a class="download-btn pc-dl" href="download.html" data-src="ms_sticky"
+       data-en="Try My Store free" data-fr="Essayer My Store gratuitement" data-ar="جرّب تطبيق متجري مجانًا">Try My Store free</a>
+    <span data-en="15 days free · no bank card needed" data-fr="15 jours gratuits · sans carte bancaire" data-ar="15 يومًا مجانًا · بدون بطاقة بنكية">15 days free · no bank card needed</span>
+</div>
 
 <div class="pc-zoom" id="pc-zoom" hidden><img id="pc-zoom-img" alt=""></div>
 
@@ -457,6 +657,112 @@ src="https://www.facebook.com/tr?id=1079131717015007&ev=PageView&noscript=1"
         function close() { zoom.hidden = true; document.body.style.overflow = ''; }
         zoom.addEventListener('click', close);
         document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+
+        function track(name, params) {
+            try { if (typeof gtag === 'function') gtag('event', name, params || {}); } catch (e) {}
+        }
+
+        // ---- Pain cards: tap one to see My Store's answer for it ----
+        var segBtns = document.querySelectorAll('.ms-seg'), answers = document.querySelectorAll('.ms-ans');
+        function showSeg(seg, scroll) {
+            var found = false;
+            segBtns.forEach(function (b) { var on = b.getAttribute('data-seg') === seg; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+            answers.forEach(function (a) {
+                var on = a.getAttribute('data-seg') === seg;
+                a.hidden = !on;
+                if (on) { found = true; if (scroll) a.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
+            });
+            return found;
+        }
+        segBtns.forEach(function (b) {
+            b.addEventListener('click', function () {
+                var seg = b.getAttribute('data-seg');
+                showSeg(seg, true);
+                // One event name per card, so GA shows them without registering a custom parameter.
+                track('ms_seg_' + seg);
+                if (typeof fbq === 'function') fbq('trackCustom', 'MyStoreSegment', { content_name: seg });
+            });
+        });
+        // Ads can open the page on one card: mystore.html?seg=online
+        var qSeg = new URLSearchParams(location.search).get('seg');
+        if (qSeg && showSeg(qSeg, false)) track('ms_seg_link_' + qSeg);
+
+        // ---- Prices for the visitor's country ----
+        // Same lists as the app (lib/services/userSpecifics.dart); every other country gets the low prices.
+        var HIGH = ['US','CA','FR','DE','FI','ES','CH','SE','IT','NO','BE','GB','AT','DK','NL'];
+        var MEDIUM = ['AU','IE','LU','MC','LI','IS','SG','JP','KW','AE','HK','QA','NZ','SA','BH','OM'];
+        var PRICES = { low: { m: 4.99, y: 38.99, l: 75.99 }, medium: { m: 9.99, y: 75.99, l: 164.99 }, high: { m: 16.99, y: 144.99, l: 324.99 } };
+        var COUNTRIES = [
+            ['MA','Morocco','Maroc','المغرب'], ['DZ','Algeria','Algérie','الجزائر'], ['TN','Tunisia','Tunisie','تونس'],
+            ['EG','Egypt','Égypte','مصر'], ['MR','Mauritania','Mauritanie','موريتانيا'], ['LY','Libya','Libye','ليبيا'],
+            ['SN','Senegal','Sénégal','السنغال'], ['SA','Saudi Arabia','Arabie saoudite','السعودية'], ['AE','United Arab Emirates','Émirats arabes unis','الإمارات'],
+            ['QA','Qatar','Qatar','قطر'], ['KW','Kuwait','Koweït','الكويت'], ['BH','Bahrain','Bahreïn','البحرين'], ['OM','Oman','Oman','عُمان'],
+            ['FR','France','France','فرنسا'], ['BE','Belgium','Belgique','بلجيكا'], ['ES','Spain','Espagne','إسبانيا'], ['IT','Italy','Italie','إيطاليا'],
+            ['DE','Germany','Allemagne','ألمانيا'], ['NL','Netherlands','Pays-Bas','هولندا'], ['CH','Switzerland','Suisse','سويسرا'],
+            ['AT','Austria','Autriche','النمسا'], ['GB','United Kingdom','Royaume-Uni','المملكة المتحدة'], ['IE','Ireland','Irlande','أيرلندا'],
+            ['LU','Luxembourg','Luxembourg','لوكسمبورغ'], ['MC','Monaco','Monaco','موناكو'], ['LI','Liechtenstein','Liechtenstein','ليختنشتاين'],
+            ['DK','Denmark','Danemark','الدنمارك'], ['SE','Sweden','Suède','السويد'], ['NO','Norway','Norvège','النرويج'], ['FI','Finland','Finlande','فنلندا'],
+            ['IS','Iceland','Islande','أيسلندا'], ['US','United States','États-Unis','الولايات المتحدة'], ['CA','Canada','Canada','كندا'],
+            ['AU','Australia','Australie','أستراليا'], ['NZ','New Zealand','Nouvelle-Zélande','نيوزيلندا'], ['JP','Japan','Japon','اليابان'],
+            ['SG','Singapore','Singapour','سنغافورة'], ['HK','Hong Kong','Hong Kong','هونغ كونغ'],
+            ['XX','Another country','Autre pays','بلد آخر']
+        ];
+        // Guess the country from the time zone: no network call, nothing sent anywhere.
+        var TZ = { 'Africa/Casablanca':'MA','Africa/El_Aaiun':'MA','Africa/Algiers':'DZ','Africa/Tunis':'TN','Africa/Cairo':'EG','Africa/Nouakchott':'MR',
+            'Africa/Tripoli':'LY','Africa/Dakar':'SN','Asia/Riyadh':'SA','Asia/Dubai':'AE','Asia/Qatar':'QA','Asia/Kuwait':'KW','Asia/Bahrain':'BH',
+            'Asia/Muscat':'OM','Europe/Paris':'FR','Europe/Brussels':'BE','Europe/Madrid':'ES','Africa/Ceuta':'ES','Atlantic/Canary':'ES','Europe/Rome':'IT',
+            'Europe/Berlin':'DE','Europe/Amsterdam':'NL','Europe/Zurich':'CH','Europe/Vienna':'AT','Europe/London':'GB','Europe/Dublin':'IE',
+            'Europe/Luxembourg':'LU','Europe/Monaco':'MC','Europe/Vaduz':'LI','Europe/Copenhagen':'DK','Europe/Stockholm':'SE','Europe/Oslo':'NO',
+            'Europe/Helsinki':'FI','Atlantic/Reykjavik':'IS','Asia/Tokyo':'JP','Asia/Singapore':'SG','Asia/Hong_Kong':'HK','Pacific/Auckland':'NZ' };
+        function guessCountry() {
+            var tz = '';
+            try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+            if (TZ[tz]) return TZ[tz];
+            if (/^Australia\//.test(tz)) return 'AU';
+            if (/^America\/(Toronto|Vancouver|Edmonton|Winnipeg|Halifax|Regina|St_Johns|Montreal|Moncton)$/.test(tz)) return 'CA';
+            if (/^(America\/(New_York|Chicago|Denver|Los_Angeles|Phoenix|Anchorage|Detroit|Boise|Indiana\/.+|Kentucky\/.+)|Pacific\/Honolulu)$/.test(tz)) return 'US';
+            return 'MA';
+        }
+        var sel = document.getElementById('ms-country');
+        var country = null;
+        try { country = localStorage.getItem('msCountry'); } catch (e) {}
+        if (!country || !COUNTRIES.some(function (c) { return c[0] === country; })) country = guessCountry();
+        function fmt(v, l) {
+            var s = v.toFixed(2);
+            return l === 'en' ? '$' + s : (l === 'fr' ? s.replace('.', ',') : s) + ' $';
+        }
+        function renderPrices(l) {
+            var code = ['en', 'fr', 'ar'].indexOf(l) < 0 ? 'en' : l, col = { en: 1, fr: 2, ar: 3 }[code];
+            sel.innerHTML = '';
+            COUNTRIES.forEach(function (c) {
+                var o = document.createElement('option');
+                o.value = c[0]; o.textContent = c[col]; if (c[0] === country) o.selected = true;
+                sel.appendChild(o);
+            });
+            var p = PRICES[HIGH.indexOf(country) >= 0 ? 'high' : MEDIUM.indexOf(country) >= 0 ? 'medium' : 'low'];
+            document.querySelectorAll('.ms-price').forEach(function (el) { el.textContent = fmt(p[el.getAttribute('data-k')], code); });
+        }
+        sel.addEventListener('change', function () {
+            country = sel.value;
+            try { localStorage.setItem('msCountry', country); } catch (e) {}
+            renderPrices(document.documentElement.lang);
+        });
+        renderPrices(lang);
+        if (typeof window.changeLanguage === 'function') {
+            var orig2 = window.changeLanguage;
+            window.changeLanguage = function (l) { orig2(l); renderPrices(l); };
+        }
+
+        // ---- Try button that follows the visitor: shown once the hero button scrolls away, hidden at the final call to action ----
+        var sticky = document.getElementById('ms-sticky');
+        if ('IntersectionObserver' in window) {
+            var heroSeen = true, finalSeen = false;
+            function upd() { sticky.classList.toggle('show', !heroSeen && !finalSeen); }
+            new IntersectionObserver(function (e) { heroSeen = e[0].isIntersecting; upd(); }).observe(document.getElementById('ms-hero-ctas'));
+            new IntersectionObserver(function (e) { finalSeen = e[0].isIntersecting; upd(); }).observe(document.getElementById('ms-final'));
+        } else {
+            sticky.classList.add('show');
+        }
 
         document.querySelectorAll('.pc-dl').forEach(function (a) {
             a.addEventListener('click', function () {

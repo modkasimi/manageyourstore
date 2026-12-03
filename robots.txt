@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /pay.html
+Disallow: /payment-done.html
+
+Sitemap: https://www.manageyourstore.site/sitemap.xml

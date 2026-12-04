@@ -124,3 +124,10 @@ input[type="text"], input[type="email"], textarea, select { border: 1px solid va
 .gal-zoom img { max-width: 100%; max-height: 100%; border-radius: 12px; box-shadow: 0 20px 60px rgba(0, 0, 0, .5); }
 .gal-zoom .gal-close { position: fixed; top: 12px; right: 14px; width: 44px; height: 44px; padding: 0 !important; border-radius: 50% !important;
   font-size: 28px; line-height: 1; background: #fff !important; color: var(--ink) !important; }
+
+/* Trade-page links at the bottom of every page (added by site-nav.js) */
+.site-trades { font-size: 13px; line-height: 1.8; margin: 0 auto 8px; max-width: 900px; text-align: center; opacity: .92; }
+.site-trades a { color: var(--on-primary) !important; text-decoration: none; font-weight: 600; white-space: nowrap; }
+.site-trades a:hover { text-decoration: underline; }
+html[lang="ar"] .site-trades { direction: rtl; }
+footer.site-trades-footer { text-align: center; padding: 16px 12px; margin-top: 30px; }

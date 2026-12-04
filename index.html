@@ -227,6 +227,50 @@ nav ul li a:hover {
     </style>
 <script src="site-nav.js" defer></script>
 <link rel="stylesheet" href="theme.css">
+<!-- Light home page (2026-12-04): white backgrounds, dark-green text, green and gold only as accents.
+     Scoped to body.home-light so the other pages keep the shared theme. -->
+<style>
+  body.home-light { background: #ffffff !important; }
+  /* top bar + old header: white with a thin line */
+  body.home-light .site-bar { background: rgba(255,255,255,.96) !important; box-shadow: 0 1px 0 var(--line), 0 4px 14px rgba(10,59,54,.05) !important; backdrop-filter: saturate(1.4) blur(6px); }
+  body.home-light .site-bar-links a, body.home-light .site-bar-lang { color: var(--ink) !important; }
+  body.home-light .site-bar a.site-bar-home { color: var(--ink) !important; }
+  body.home-light .site-bar a.site-bar-home:hover { background: #eef6f3; }
+  body.home-light .site-bar-lang select { border: 1px solid var(--line) !important; }
+  body.home-light header { background: #ffffff !important; border-bottom: 1px solid var(--line); padding: 14px 0 10px !important; }
+  body.home-light header h1 { color: var(--ink) !important; letter-spacing: .5px; }
+  body.home-light header nav ul li a { color: var(--ink) !important; font-weight: 600; opacity: .85; }
+  body.home-light header nav ul li a:hover { opacity: 1; color: var(--link) !important; text-decoration: none; }
+  /* hero: white fading to a very light mint, dark text */
+  body.home-light .first-section { background: linear-gradient(180deg, #ffffff 0%, #eef6f3 100%) !important; padding: 44px 20px 48px; }
+  body.home-light .first-section h2 { color: var(--ink) !important; }
+  body.home-light .first-section > h2:first-of-type { font-size: 14px; letter-spacing: 2px; text-transform: uppercase; color: var(--link) !important; font-weight: 700; margin-bottom: 0; }
+  body.home-light .first-section .hero-why { font-size: 2.3em; line-height: 1.25; font-weight: 800; }
+  body.home-light .first-section p, body.home-light .first-section .hero-why-sub { color: var(--text) !important; }
+  body.home-light .first-section .hero-why-link a { color: var(--link) !important; border-color: var(--line); background: #fff; }
+  body.home-light .first-section .hero-why-link a:hover { background: var(--ink); color: #fff !important; border-color: var(--ink); }
+  body.home-light .first-section .hero-img { border-radius: 18px; box-shadow: 0 18px 40px rgba(10,59,54,.16); }
+  body.home-light .tour-video .tour-btn { background: #fff !important; color: var(--ink) !important; border: 2px solid var(--ink) !important; }
+  body.home-light .tour-video .tour-btn:hover { background: var(--ink) !important; color: #fff !important; }
+  /* trades + why: white, separated by soft lines */
+  body.home-light .trades-section { padding-top: 48px; }
+  body.home-light .why-section .why-quote { background: #fbfdfc; }
+  /* About us: was a green band, now light grey with dark text */
+  body.home-light .second-section { background: #f5f8f7 !important; border-top-left-radius: 0 !important; border-top: 1px solid var(--line); }
+  body.home-light .second-section h1, body.home-light .second-section h2, body.home-light .second-section h3 { color: var(--ink) !important; }
+  body.home-light .second-section p { color: var(--text) !important; line-height: 1.7; }
+  body.home-light .second-section img { border-radius: 16px; box-shadow: 0 12px 30px rgba(10,59,54,.12); }
+  body.home-light .third-section { background: #ffffff !important; }
+  /* final call to action: warm cream band instead of dark green */
+  body.home-light .fourth-section { background: #fdf3dc !important; border-top: 1px solid #f1e2bd; border-bottom: 1px solid #f1e2bd; }
+  body.home-light .fourth-section h2 { color: var(--ink) !important; }
+  body.home-light .fourth-section p { color: var(--text) !important; }
+  /* footer: light, quiet */
+  body.home-light footer { background: #f5f8f7 !important; border-top: 1px solid var(--line); }
+  body.home-light footer p, body.home-light footer a, body.home-light .site-trades a { color: var(--ink) !important; }
+  body.home-light footer .site-trades { color: var(--muted) !important; }
+  @media (max-width: 600px) { body.home-light .first-section .hero-why { font-size: 1.6em; } }
+</style>
 <!-- seo:start -->
 <link rel="canonical" href="https://www.manageyourstore.site/">
 <meta property="og:type" content="website">
@@ -241,7 +285,7 @@ nav ul li a:hover {
 <meta name="twitter:card" content="summary_large_image">
 <!-- seo:end -->
 </head>
-<body>
+<body class="home-light">
 
     <header>   
      <h1 data-en="My Store" data-fr="My Store" data-ar="متجري" data-centered="true">My Store</h1>

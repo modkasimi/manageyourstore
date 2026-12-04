@@ -29,7 +29,6 @@ src="https://www.facebook.com/tr?id=1079131717015007&ev=PageView&noscript=1"
 /></noscript>
 <!-- End Meta Pixel Code -->
     <script src="language.js"></script>
-    <script src="detectLang.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Comment lancer l'application My Store et créer votre compte gratuit. كيفية تشغيل تطبيق متجري.">
     <title>Premiers pas : lancer My Store | تشغيل تطبيق متجري</title>
@@ -60,16 +59,35 @@ src="https://www.facebook.com/tr?id=1079131717015007&ev=PageView&noscript=1"
             line-height: 1.6;
             color: #555;
         }
-        .video-section {
-            margin: 2rem 0;
-            text-align: center;
+        .launch-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1rem;
+            margin: 1.25rem 0;
         }
-        iframe {
+        .launch-card {
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            padding: 1rem 1.25rem;
+            background: #fafafa;
+        }
+        .launch-card h3 {
+            margin: 0 0 0.5rem;
+            color: #333;
+        }
+        .launch-card li {
+            line-height: 1.6;
+            color: #555;
+            margin-bottom: 0.4rem;
+        }
+        .devices-pic {
+            text-align: center;
+            margin: 1.5rem 0 0.5rem;
+        }
+        .devices-pic img {
             width: 100%;
-            height: 56.25vw; /* 16:9 aspect ratio */
-            max-width: 100%;
-            max-height: 100vh;
-            border-radius: 8px;
+            max-width: 560px;
+            border-radius: 10px;
             box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
         }
         .cta-button {
@@ -136,50 +154,50 @@ src="https://www.facebook.com/tr?id=1079131717015007&ev=PageView&noscript=1"
 
 <main>
     <section>
-        <h2 data-en="How to launch" data-fr="Comment lancer" data-ar="كيفية التشغيل">How to launch</h2>
-        <p data-en="After having downloaded and installed My Store App, it is normally stored as a windows app in your system, you can launch it like any windows app as follows:" 
-   data-fr="Après avoir téléchargé et installé l'application My Store, elle est normalement stockée en tant qu'application Windows dans votre système, vous pouvez la lancer comme n'importe quelle application Windows comme suit :"
-   data-ar="بعد تنزيل وتثبيت تطبيق متجـــري، يتم تخزينه عادةً كتطبيق ويندوز في نظامك، يمكنك تشغيله مثل أي تطبيق ويندوز كما يلي:">
-    After having downloaded and installed My Store App, it is normally stored as a windows app in your system, you can launch it like any windows app as follows:
-</p>
+        <h2 data-en="Open My Store on your device" data-fr="Ouvrez My Store sur votre appareil" data-ar="افتح متجري على جهازك">Open My Store on your device</h2>
+        <p data-en="My Store works on a Windows computer, an Android tablet and an Android phone. After installing it, open it like any other app:"
+           data-fr="My Store fonctionne sur un ordinateur Windows, une tablette Android et un téléphone Android. Après l'installation, ouvrez-la comme n'importe quelle autre application :"
+           data-ar="يعمل متجري على حاسوب ويندوز وعلى لوحة وهاتف أندرويد. بعد التثبيت افتحه مثل أي تطبيق آخر:">
+           My Store works on a Windows computer, an Android tablet and an Android phone. After installing it, open it like any other app:
+        </p>
+        <div class="launch-cards">
+            <div class="launch-card">
+                <h3 data-en="💻 Windows computer" data-fr="💻 Ordinateur Windows" data-ar="💻 حاسوب ويندوز">💻 Windows computer</h3>
+                <ol>
+                    <li data-en="Click the &lt;b&gt;Start&lt;/b&gt; button (Windows logo) at the bottom of the screen." data-fr="Cliquez sur le bouton &lt;b&gt;Démarrer&lt;/b&gt; (logo Windows) en bas de l'écran." data-ar="اضغط على زر &lt;b&gt;ابدأ&lt;/b&gt; (شعار ويندوز) أسفل الشاشة.">Click the <b>Start</b> button (Windows logo) at the bottom of the screen.</li>
+                    <li data-en="Type &lt;b&gt;My Store&lt;/b&gt;, or find it in the list of apps." data-fr="Tapez &lt;b&gt;My Store&lt;/b&gt;, ou trouvez-la dans la liste des applications." data-ar="اكتب &lt;b&gt;My Store&lt;/b&gt; أو ابحث عنه في قائمة التطبيقات.">Type <b>My Store</b>, or find it in the list of apps.</li>
+                    <li data-en="Click &lt;b&gt;My Store&lt;/b&gt; to open it. Tip: right-click it and choose &lt;b&gt;Pin to taskbar&lt;/b&gt; to open it in one click next time." data-fr="Cliquez sur &lt;b&gt;My Store&lt;/b&gt; pour l'ouvrir. Astuce : faites un clic droit et choisissez &lt;b&gt;Épingler à la barre des tâches&lt;/b&gt; pour l'ouvrir en un clic la prochaine fois." data-ar="اضغط على &lt;b&gt;My Store&lt;/b&gt; لفتحه. نصيحة: اضغط بالزر الأيمن واختر &lt;b&gt;التثبيت على شريط المهام&lt;/b&gt; لتفتحه بنقرة واحدة في المرة القادمة.">Click <b>My Store</b> to open it. Tip: right-click it and choose <b>Pin to taskbar</b> to open it in one click next time.</li>
+                </ol>
+            </div>
+            <div class="launch-card">
+                <h3 data-en="📱 Android phone or tablet" data-fr="📱 Téléphone ou tablette Android" data-ar="📱 هاتف أو لوحة أندرويد">📱 Android phone or tablet</h3>
+                <ol>
+                    <li data-en="Look for the &lt;b&gt;My Store&lt;/b&gt; icon on your home screen." data-fr="Cherchez l'icône &lt;b&gt;My Store&lt;/b&gt; sur votre écran d'accueil." data-ar="ابحث عن أيقونة &lt;b&gt;My Store&lt;/b&gt; في الشاشة الرئيسية.">Look for the <b>My Store</b> icon on your home screen.</li>
+                    <li data-en="Not there? Swipe up to open the list of all your apps and find &lt;b&gt;My Store&lt;/b&gt;." data-fr="Elle n'y est pas ? Balayez vers le haut pour ouvrir la liste de toutes vos applications et trouvez &lt;b&gt;My Store&lt;/b&gt;." data-ar="لم تجده؟ اسحب الشاشة إلى الأعلى لفتح قائمة كل تطبيقاتك وابحث عن &lt;b&gt;My Store&lt;/b&gt;.">Not there? Swipe up to open the list of all your apps and find <b>My Store</b>.</li>
+                    <li data-en="Tap the icon to open it. Tip: hold your finger on it and drag it to the home screen to find it faster." data-fr="Touchez l'icône pour l'ouvrir. Astuce : gardez le doigt dessus et faites-la glisser sur l'écran d'accueil pour la retrouver plus vite." data-ar="اضغط على الأيقونة لفتحه. نصيحة: اضغط عليها مطولًا واسحبها إلى الشاشة الرئيسية لتجده بسرعة.">Tap the icon to open it. Tip: hold your finger on it and drag it to the home screen to find it faster.</li>
+                </ol>
+            </div>
+        </div>
+        <div class="devices-pic" data-en="&lt;img src=&quot;assets/trial/devices_en.jpg&quot; alt=&quot;My Store on a desktop PC, a laptop, an Android tablet and an Android phone&quot;&gt;" data-fr="&lt;img src=&quot;assets/trial/devices_fr.jpg&quot; alt=&quot;My Store sur un PC, un ordinateur portable, une tablette Android et un téléphone Android&quot;&gt;" data-ar="&lt;img src=&quot;assets/trial/devices_ar.jpg&quot; alt=&quot;متجري على حاسوب مكتبي وحاسوب محمول ولوحة وهاتف أندرويد&quot;&gt;"><img src="assets/trial/devices_en.jpg" alt="My Store on a desktop PC, a laptop, an Android tablet and an Android phone"></div>
     </section>
-
-    <section class="video-section">
-        <h2 data-en="Watch the Video Tutorial" 
-    data-fr="Regardez le tutoriel vidéo" 
-    data-ar="شاهد الفيديو التعليمي">Watch the Video Tutorial</h2>
-
-<p data-en="Follow this step-by-step guide to see how easy it is to launch the app:" 
-   data-fr="Suivez ce guide étape par étape pour voir à quel point il est facile de lancer l'application :" 
-   data-ar="اتبع هذا الدليل خطوة خطوة لترى مدى سهولة تشغيل التطبيق">
-   Follow this step-by-step guide to see how easy it is to launch the app:
-</p>
-
-        <iframe 
-            id="video-frame"
-            src="" width="560" height="314" style="border:none;overflow:hidden" scrolling="no" frameborder="0" allowfullscreen="true" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" allowFullScreen="true"></iframe>
-        
-    </section>
-
     <section>
-        <h2 data-en="What to Do Next" 
-    data-fr="Que faire ensuite" 
-    data-ar="ماذا بعد">What to Do Next</h2>
-
-<p data-en="You will be prompted to enter your email, a subscription page will show if you have not subscribed yet, otherwise, the app will give you access to all its features." 
-   data-fr="Vous serez invité à entrer votre e-mail, une page d'abonnement s'affichera si vous ne vous êtes pas encore abonné, sinon, l'application vous donnera accès à toutes ses fonctionnalités." 
-   data-ar="سيُطلب منك إدخال بريدك الإلكتروني، وستظهر صفحة الاشتراك إذا لم تكن قد اشتركت بعد، وإلا سبمنحك التطبيق حرية تفعيل جميع ميزاته">
-   You will be prompted to enter your email, a subscription page will show if you have not subscribed yet, otherwise, the app will give you access to all its features.
-</p>
-
+        <h2 data-en="What to Do Next" data-fr="Que faire ensuite" data-ar="ماذا بعد">What to Do Next</h2>
+        <p data-en="The first time you open My Store, click &lt;b&gt;Create a free account&lt;/b&gt;, enter your email and a password, and your 15-day free trial starts right away. No bank card needed. After that, just sign in with the same email."
+           data-fr="La première fois que vous ouvrez My Store, cliquez sur &lt;b&gt;Créer un compte gratuit&lt;/b&gt;, entrez votre e-mail et un mot de passe, et votre essai gratuit de 15 jours commence aussitôt. Aucune carte bancaire nécessaire. Ensuite, connectez-vous simplement avec le même e-mail."
+           data-ar="أول مرة تفتح فيها متجري، اضغط «&lt;b&gt;إنشاء حساب مجاني&lt;/b&gt;»، ثم أدخل بريدك الإلكتروني وكلمة سر، وتبدأ تجربتك المجانية 15 يومًا مباشرة. لا تحتاج إلى بطاقة بنكية. بعد ذلك سجّل الدخول بنفس البريد الإلكتروني.">
+           The first time you open My Store, click <b>Create a free account</b>, enter your email and a password, and your 15-day free trial starts right away. No bank card needed. After that, just sign in with the same email.
+        </p>
+        <p data-en="To learn the app, watch the 5-minute tour on the &lt;a href=&quot;tutorial.html&quot;&gt;tutorials page&lt;/a&gt;."
+           data-fr="Pour apprendre l'application, regardez la visite de 5 minutes sur la &lt;a href=&quot;tutorial.html&quot;&gt;page des tutoriels&lt;/a&gt;."
+           data-ar="لتتعلم التطبيق، شاهد الجولة في 5 دقائق في &lt;a href=&quot;tutorial.html&quot;&gt;صفحة الدروس&lt;/a&gt;.">
+           To learn the app, watch the 5-minute tour on the <a href="tutorial.html">tutorials page</a>.
+        </p>
     </section>
-
     <div class="cta-button">
        <button onclick="window.location.href='https://manageyourstore.site/download'" 
         data-en="Get Started Now" 
         data-fr="Commencez maintenant" 
         data-ar="ابدأ الآن">Get Started Now</button>
-
     </div>
 </main>
 

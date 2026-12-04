@@ -34,7 +34,7 @@ src="https://www.facebook.com/tr?id=1079131717015007&ev=PageView&noscript=1"
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Caisse et gestion de stock pour épicerie et supérette : le crédit des clients (الكريدي), le vrai bénéfice, le stock et les produits périmés. Sur votre PC, tablette ou téléphone. 15 jours gratuits.">
     <title>Logiciel de caisse pour épicerie au Maroc – My Store | برنامج كاشير للبقالة</title>
-    <!-- Trade page: same pc-* layout as mystore.html. Default text is French (what Google reads); the language menu switches to Arabic or English. -->
+    <!-- Trade page, built by store/marketing/scripts/build_trade_pages.py: edit the script, not this file. Same pc-* layout as mystore.html. Default text is French (what Google reads). -->
     <style>
         body { margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Arial, sans-serif; }
         .pc-wrap { max-width: 920px; margin: 0 auto; padding: 0 16px 30px; box-sizing: border-box; }
@@ -172,6 +172,9 @@ src="https://www.facebook.com/tr?id=1079131717015007&ev=PageView&noscript=1"
         @media (max-width: 440px) {
             .pc-steps { grid-template-columns: 1fr; }
         }
+        .tr-links { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+        .tr-links a { border: 1px solid var(--line); border-radius: 999px; padding: 7px 14px; text-decoration: none; color: var(--ink); background: #fff; font-weight: 600; font-size: 14px; }
+        .tr-links a:hover { border-color: var(--accent); }
     </style>
 <script src="site-nav.js" defer></script>
 <link rel="stylesheet" href="theme.css">
@@ -249,7 +252,6 @@ src="https://www.facebook.com/tr?id=1079131717015007&ev=PageView&noscript=1"
 
 <main class="pc-wrap">
 
-    <!-- The grocer's day -->
     <section class="pc-section">
         <div class="pc-pain">
             <h3 data-en="You know your shop by heart. But do you know what it really earns?" data-fr="Vous connaissez votre épicerie par cœur. Mais savez-vous ce qu&#x27;elle gagne vraiment ?" data-ar="تعرف بقالتك عن ظهر قلب. لكن هل تعرف كم تربح حقًا؟">Vous connaissez votre épicerie par cœur. Mais savez-vous ce qu'elle gagne vraiment ?</h3>
@@ -257,10 +259,9 @@ src="https://www.facebook.com/tr?id=1079131717015007&ev=PageView&noscript=1"
         </div>
     </section>
 
-    <!-- What it does for a grocery -->
     <section class="pc-section" id="what" style="scroll-margin-top:16px">
         <h2 data-centered="1" data-en="What My Store does for a grocery" data-fr="Ce que My Store fait pour une épicerie" data-ar="ماذا يفعل «متجري» للبقالة">Ce que My Store fait pour une épicerie</h2>
-        <p class="pc-sub" data-centered="1" data-en="Sales, purchases, stock and receipts, plus what a grocer really needs:" data-fr="Ventes, achats, stock et tickets, plus ce dont un épicier a vraiment besoin :" data-ar="البيع والشراء والمخزون والفواتير، وفوق ذلك ما يحتاجه صاحب البقالة حقًا:">Ventes, achats, stock et tickets, plus ce dont un épicier a vraiment besoin :</p>
+        <p class="pc-sub" data-centered="1" data-en="Sales, purchases, stock and receipts, plus what your trade really needs:" data-fr="Ventes, achats, stock et tickets, plus ce dont votre métier a vraiment besoin :" data-ar="البيع والشراء والمخزون والفواتير، وفوق ذلك ما تحتاجه حرفتك حقًا:">Ventes, achats, stock et tickets, plus ce dont votre métier a vraiment besoin :</p>
         <div class="pc-cards">
             <div class="pc-card">
                 <div class="pc-ico">📒</div>
@@ -295,14 +296,12 @@ src="https://www.facebook.com/tr?id=1079131717015007&ev=PageView&noscript=1"
         </div>
     </section>
 
-    <!-- Same app for every shop -->
     <section class="pc-section">
-        <p class="pc-note" data-centered="1" data-en="My Store is one app for every kind of shop. This page shows it through a grocer&#x27;s eyes. &lt;a href=&quot;mystore.html&quot;&gt;See everything My Store does&lt;/a&gt;" data-fr="My Store est une seule application pour tous les commerces. Cette page la présente avec les yeux d&#x27;un épicier. &lt;a href=&quot;mystore.html&quot;&gt;Voir tout ce que fait My Store&lt;/a&gt;" data-ar="«متجري» تطبيق واحد لكل أنواع المحلات. هذه الصفحة تعرضه بعين صاحب البقالة. &lt;a href=&quot;mystore.html&quot;&gt;اطّلع على كل ما يفعله «متجري»&lt;/a&gt;">My Store est une seule application pour tous les commerces. Cette page la présente avec les yeux d'un épicier. <a href="mystore.html">Voir tout ce que fait My Store</a></p>
+        <p class="pc-note" data-centered="1" data-en="My Store is one app for every kind of shop. This page shows it through the eyes of a grocer. &lt;a href=&quot;mystore.html&quot;&gt;See everything My Store does&lt;/a&gt;" data-fr="My Store est une seule application pour tous les commerces. Cette page la présente avec les yeux d&#x27;un épicier. &lt;a href=&quot;mystore.html&quot;&gt;Voir tout ce que fait My Store&lt;/a&gt;" data-ar="«متجري» تطبيق واحد لكل أنواع المحلات. هذه الصفحة تعرضه بعين صاحب البقالة. &lt;a href=&quot;mystore.html&quot;&gt;اطّلع على كل ما يفعله «متجري»&lt;/a&gt;">My Store est une seule application pour tous les commerces. Cette page la présente avec les yeux d'un épicier. <a href="mystore.html">Voir tout ce que fait My Store</a></p>
     </section>
 
-    <!-- FAQ -->
     <section class="pc-section pc-faq">
-        <h2 data-centered="1" data-en="Questions from grocers" data-fr="Questions des épiciers" data-ar="أسئلة أصحاب البقالة">Questions des épiciers</h2>
+        <h2 data-centered="1" data-en="Questions" data-fr="Questions fréquentes" data-ar="أسئلة شائعة">Questions fréquentes</h2>
         <details>
             <summary data-en="What about bread, eggs and products without a barcode?" data-fr="Et le pain, les œufs et les produits sans code-barres ?" data-ar="وماذا عن الخبز والبيض والمنتجات بدون باركود؟">Et le pain, les œufs et les produits sans code-barres ?</summary>
             <p data-en="Create them once without a barcode, with a picture if you like, and sell them with one tap on the screen." data-fr="Créez-les une fois sans code-barres, avec une photo si vous voulez, et vendez-les d&#x27;un seul geste sur l&#x27;écran." data-ar="أنشئها مرة واحدة بدون باركود، مع صورة إن شئت، وبِعها بلمسة واحدة على الشاشة.">Créez-les une fois sans code-barres, avec une photo si vous voulez, et vendez-les d'un seul geste sur l'écran.</p>
@@ -321,7 +320,18 @@ src="https://www.facebook.com/tr?id=1079131717015007&ev=PageView&noscript=1"
         </details>
     </section>
 
-    <!-- Final call to action -->
+    <section class="pc-section">
+        <h2 data-centered="1" data-en="My Store for other shops" data-fr="My Store pour d&#x27;autres commerces" data-ar="«متجري» لمحلات أخرى">My Store pour d'autres commerces</h2>
+        <div class="tr-links">
+            <a href="telephonie.html" data-en="Phones" data-fr="Téléphonie" data-ar="الهواتف">Téléphonie</a>
+            <a href="cosmetique.html" data-en="Cosmetics" data-fr="Cosmétique" data-ar="مواد التجميل">Cosmétique</a>
+            <a href="electronique.html" data-en="Electronics" data-fr="Électronique" data-ar="الإلكترونيات">Électronique</a>
+            <a href="materiaux-construction.html" data-en="Building materials" data-fr="Matériaux de construction" data-ar="مواد البناء">Matériaux de construction</a>
+            <a href="articles-menagers.html" data-en="Household goods" data-fr="Articles ménagers" data-ar="الأواني المنزلية">Articles ménagers</a>
+            <a href="produits-nettoyage.html" data-en="Cleaning products" data-fr="Produits de nettoyage" data-ar="مواد التنظيف">Produits de nettoyage</a>
+        </div>
+    </section>
+
     <section class="pc-final">
         <h2 data-centered="1" data-en="Close the credit notebook. Open My Store." data-fr="Fermez le carnet de crédit. Ouvrez My Store." data-ar="أغلق دفتر «الكريدي». وافتح «متجري».">Fermez le carnet de crédit. Ouvrez My Store.</h2>
         <p data-centered="1" data-en="Try it free for 15 days in your own grocery, on the device you already have." data-fr="Essayez-le gratuitement 15 jours dans votre épicerie, sur l&#x27;appareil que vous avez déjà." data-ar="جرّبه مجانًا 15 يومًا في بقالتك، على الجهاز الذي تملكه.">Essayez-le gratuitement 15 jours dans votre épicerie, sur l'appareil que vous avez déjà.</p>

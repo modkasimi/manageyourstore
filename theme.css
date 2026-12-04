@@ -131,3 +131,38 @@ input[type="text"], input[type="email"], textarea, select { border: 1px solid va
 .site-trades a:hover { text-decoration: underline; }
 html[lang="ar"] .site-trades { direction: rtl; }
 footer.site-trades-footer { text-align: center; padding: 16px 12px; margin-top: 30px; }
+
+/* ===== Light look (2026-12-05): white backgrounds, dark-green text, green and gold only as accents.
+   Loaded last, so it wins over the green rules above and over each page's own hero / final band.
+   Trick: inside the light areas --on-primary (the "text on green" colour) becomes dark ink. ===== */
+body { background: #ffffff !important; }
+header, footer, .footer, .site-bar, .first-section, .second-section, .fourth-section, .fifth-section,
+.pc-hero, .pc-final { --on-primary: var(--ink); }
+
+.site-bar { background: rgba(255, 255, 255, .96) !important; box-shadow: 0 1px 0 var(--line), 0 4px 14px rgba(10, 59, 54, .05) !important;
+  backdrop-filter: saturate(1.4) blur(6px); }
+.site-bar a.site-bar-home { border-color: var(--line) !important; }
+.site-bar a.site-bar-home:hover { background: #eef6f3 !important; }
+.site-bar-lang select { border: 1px solid var(--line) !important; }
+
+header { background: #ffffff !important; border-bottom: 1px solid var(--line); }
+header nav ul li a:hover { color: var(--link) !important; }
+footer, .footer { background: #f5f8f7 !important; border-top: 1px solid var(--line); }
+footer .site-trades, .footer .site-trades { color: var(--muted) !important; }
+
+.first-section { background: linear-gradient(180deg, #ffffff 0%, #eef6f3 100%) !important; }
+.second-section { background: #f5f8f7 !important; border-top: 1px solid var(--line); }
+.third-section { background: #ffffff !important; }
+.fourth-section, .fifth-section { background: #fdf3dc !important; border-top: 1px solid #f1e2bd; border-bottom: 1px solid #f1e2bd; }
+
+/* My Store / productsCount / trade pages: hero and final band */
+.pc-hero { background: linear-gradient(180deg, #ffffff 0%, #eef6f3 100%) !important; border-bottom: 1px solid var(--line); }
+.pc-hero .pc-badge { background: #e3f1ec !important; border-color: #cfe5dd !important; color: var(--link) !important; }
+.pc-hero a.pc-ghost { border-color: var(--ink) !important; }
+.pc-hero a.pc-ghost:hover { background: var(--ink) !important; color: #ffffff !important; }
+.pc-hero h1 .pc-accent { color: var(--link) !important; }
+.pc-hero-pic::before { background: radial-gradient(closest-side, rgba(15, 107, 95, .16), rgba(15, 107, 95, .06) 70%, rgba(15, 107, 95, 0)) !important; }
+.pc-final { background: #fdf3dc !important; border: 1px solid #f1e2bd; }
+.pc-final a.pc-link { color: var(--link) !important; }
+/* tutorial page: "See the whole app" label */
+.tour-video h2 { background: var(--ink) !important; }

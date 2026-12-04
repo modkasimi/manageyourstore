@@ -199,12 +199,31 @@ nav ul li a:hover {
             .why-section h2 { font-size: 1.5em; }
             .why-section .why-quote { font-size: 1.08em; padding: 16px 16px; }
         }
-        .tour-video { margin: 34px auto 6px; max-width: 980px; text-align: center; }
-        .tour-video h2 { display: inline-block; background: rgba(0,0,0,.6); color: #fff !important; padding: 8px 22px;
-                         border-radius: 14px; font-size: 1.5em; }
-        .tour-video .tour-note { margin: 8px 0 12px; font-size: .95em; }
-        .tour-video video { width: 100%; border-radius: 16px; background: #000; display: block;
-                            box-shadow: 0 12px 34px rgba(0,0,0,.45); }
+        .tour-video { margin: 22px auto 0; text-align: center; }
+        .tour-video .tour-btn { display: inline-block; background: rgba(0,0,0,.55) !important; color: #fff !important; border: 2px solid var(--accent) !important;
+            border-radius: 999px !important; padding: 11px 22px; font-size: 1.05em; font-weight: 700; cursor: pointer; }
+        .tour-video .tour-btn:hover { background: var(--accent) !important; color: var(--on-accent) !important; }
+        .tour-modal { position: fixed; inset: 0; z-index: 200; background: rgba(5,25,22,.92); display: flex; align-items: center; justify-content: center; padding: 16px; }
+        .tour-modal[hidden] { display: none; }
+        .tour-modal video { width: 100%; max-width: 980px; max-height: 90vh; border-radius: 14px; background: #000; }
+        .tour-modal .tour-close { position: absolute; top: 12px; right: 14px; background: rgba(255,255,255,.15) !important; color: #fff !important;
+            border: 0 !important; border-radius: 50% !important; width: 42px; height: 42px; font-size: 20px; padding: 0; cursor: pointer; }
+        /* Trade tiles */
+        .trades-section { max-width: 980px; margin: 0 auto; padding: 40px 16px 10px; box-sizing: border-box; text-align: center; }
+        .trades-section h2 { color: var(--ink) !important; font-size: 1.9em; margin: 0 0 6px; }
+        .trades-section .trades-sub { color: var(--muted) !important; margin: 0 0 20px; font-size: 1.05em; }
+        .trade-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+        .trade-tile { display: flex; flex-direction: column; align-items: center; gap: 4px; text-decoration: none; background: var(--surface);
+            border: 2px solid var(--line); border-radius: 16px; padding: 16px 10px; box-shadow: 0 4px 14px rgba(10,59,54,.06);
+            transition: border-color .15s, transform .15s, box-shadow .15s; }
+        .trade-tile:hover, .trade-tile:focus { border-color: var(--accent); transform: translateY(-2px); box-shadow: 0 10px 24px rgba(10,59,54,.14); }
+        .trade-tile .tt-ico { font-size: 34px; line-height: 1.1; }
+        .trade-tile .tt-name { color: var(--ink); font-weight: 700; font-size: 1.02em; }
+        .trade-tile .tt-hook { color: var(--muted); font-size: .88em; line-height: 1.35; }
+        html[lang=ar] .trade-tile { direction: rtl; }
+        .trade-tile[data-trade="mystore"] { grid-column: 1 / -1; background: #fdf3dc; border-color: var(--accent); }
+        .trade-tile[data-trade="mystore"] .tt-name { font-size: 1.1em; }
+        @media (max-width: 760px) { .trade-grid { grid-template-columns: 1fr 1fr; } .trades-section h2 { font-size: 1.5em; } }
     </style>
 <script src="site-nav.js" defer></script>
 <link rel="stylesheet" href="theme.css">
@@ -268,12 +287,9 @@ nav ul li a:hover {
 </div>
         <img class="hero-img" src="assets/pictures/posup.jpg" alt="My Store" style="width: 100%; max-width: 400px; margin-top: 18px;">
 
-<!-- Full app tour (Arabic voice, 5 min) - plays are counted as TourVideoPlay -->
+<!-- Full app tour (Arabic voice, 5 min): small button, the video opens on top of the page. Plays are counted as TourVideoPlay -->
 <div class="tour-video" id="tour">
-  <h2 data-en="&#9654; See the whole app in 5 minutes" data-fr="&#9654; D&eacute;couvrez toute l'application en 5 minutes" data-ar="&#9654; شاهد جولة كاملة في التطبيق في 5 دقائق" data-centered="true">&#9654; See the whole app in 5 minutes</h2>
-  <p class="tour-note" data-en="Video in Arabic" data-fr="Vid&eacute;o en arabe" data-ar="البيع، المخزون، الصندوق، التقارير، الديون والمتجر الإلكتروني" data-centered="true">Video in Arabic</p>
-  <video controls preload="none" playsinline poster="assets/video/app_tour_ar.jpg" src="assets/video/app_tour_ar.mp4"
-         onplay="if(!this.dataset.counted){this.dataset.counted=1;try{gtag('event','tour_video_play')}catch(e){}try{fbq('trackCustom','TourVideoPlay')}catch(e){}}"></video>
+  <button class="tour-btn" type="button" onclick="openTour()" data-en="▶ See the app in 5 minutes (video in Arabic)" data-fr="▶ Voir l&#x27;application en 5 minutes (vidéo en arabe)" data-ar="▶ شاهد التطبيق في 5 دقائق">▶ See the app in 5 minutes (video in Arabic)</button>
 </div>
 
         
@@ -282,6 +298,56 @@ nav ul li a:hover {
         
 
     </div>
+
+<!-- Trade tiles (2026-12-04): one tile per trade page, in the video's old place -->
+<div class="trades-section" id="trades">
+  <h2 data-centered="true" data-en="Made for your shop" data-fr="Fait pour votre commerce" data-ar="مصمَّم لمحلك">Made for your shop</h2>
+  <p class="trades-sub" data-centered="true" data-en="One app for every kind of shop. Pick yours:" data-fr="Une seule application pour tous les commerces. Choisissez le vôtre :" data-ar="تطبيق واحد لكل أنواع المحلات. اختر محلك:">One app for every kind of shop. Pick yours:</p>
+  <div class="trade-grid">
+    <a class="trade-tile" href="epicerie.html" data-trade="epicerie"><span class="tt-ico">🛒</span>
+      <span class="tt-name" data-en="Grocery" data-fr="Épicerie" data-ar="البقالة">Grocery</span>
+      <span class="tt-hook" data-en="Credit, stock and expired products" data-fr="Crédit, stock et périmés" data-ar="«الكريدي» والمخزون والمنتهية صلاحيتها">Credit, stock and expired products</span></a>
+    <a class="trade-tile" href="cosmetique.html" data-trade="cosmetique"><span class="tt-ico">💄</span>
+      <span class="tt-name" data-en="Cosmetics" data-fr="Cosmétique" data-ar="مواد التجميل">Cosmetics</span>
+      <span class="tt-hook" data-en="Shades, sets and offers" data-fr="Teintes, coffrets et offres" data-ar="الألوان والعلب والعروض">Shades, sets and offers</span></a>
+    <a class="trade-tile" href="vetements.html" data-trade="vetements"><span class="tt-ico">👕</span>
+      <span class="tt-name" data-en="Clothes" data-fr="Vêtements" data-ar="الملابس">Clothes</span>
+      <span class="tt-hook" data-en="Every size and colour" data-fr="Chaque taille et couleur" data-ar="كل مقاس ولون">Every size and colour</span></a>
+    <a class="trade-tile" href="articles-menagers.html" data-trade="articles-menagers"><span class="tt-ico">🍽️</span>
+      <span class="tt-name" data-en="Household goods" data-fr="Articles ménagers" data-ar="الأواني المنزلية">Household goods</span>
+      <span class="tt-hook" data-en="Breakage, sets and haggling" data-fr="Casse, services et négociation" data-ar="الكسر والأطقم والمساومة">Breakage, sets and haggling</span></a>
+    <a class="trade-tile" href="materiaux-construction.html" data-trade="materiaux-construction"><span class="tt-ico">🧱</span>
+      <span class="tt-name" data-en="Building materials" data-fr="Matériaux de construction" data-ar="مواد البناء">Building materials</span>
+      <span class="tt-hook" data-en="Site credit, thousands of items" data-fr="Crédit des chantiers, milliers de références" data-ar="ديون الأوراش وآلاف المنتجات">Site credit, thousands of items</span></a>
+    <a class="trade-tile" href="telephonie.html" data-trade="telephonie"><span class="tt-ico">📱</span>
+      <span class="tt-name" data-en="Phones" data-fr="Téléphonie" data-ar="الهواتف">Phones</span>
+      <span class="tt-hook" data-en="Accessories and repairs" data-fr="Accessoires et réparations" data-ar="الإكسسوارات والإصلاحات">Accessories and repairs</span></a>
+    <a class="trade-tile" href="electronique.html" data-trade="electronique"><span class="tt-ico">🔌</span>
+      <span class="tt-name" data-en="Electronics" data-fr="Électronique" data-ar="الإلكترونيات">Electronics</span>
+      <span class="tt-hook" data-en="After-sales and instalments" data-fr="SAV et paiement en plusieurs fois" data-ar="خدمة ما بعد البيع والدفع على دفعات">After-sales and instalments</span></a>
+    <a class="trade-tile" href="produits-nettoyage.html" data-trade="produits-nettoyage"><span class="tt-ico">🧴</span>
+      <span class="tt-name" data-en="Cleaning products" data-fr="Produits de nettoyage" data-ar="مواد التنظيف">Cleaning products</span>
+      <span class="tt-hook" data-en="Every format, business customers" data-fr="Chaque format, clients pros" data-ar="كل حجم والزبائن المهنيون">Every format, business customers</span></a>
+    <a class="trade-tile" href="mystore.html" data-trade="mystore"><span class="tt-ico">➕</span>
+      <span class="tt-name" data-en="You sell something else?" data-fr="Vous vendez autre chose ?" data-ar="تبيع سلعًا أخرى؟">You sell something else?</span>
+      <span class="tt-hook" data-en="My Store is for you too" data-fr="My Store est fait pour vous aussi" data-ar="«متجري» مناسب لك أيضًا">My Store is for you too</span></a>
+  </div>
+</div>
+
+<div class="tour-modal" id="tour-modal" hidden>
+  <button type="button" class="tour-close" onclick="closeTour()" aria-label="Close">✕</button>
+  <video id="tour-v" controls preload="none" playsinline poster="assets/video/app_tour_ar.jpg" src="assets/video/app_tour_ar.mp4"
+         onplay="if(!this.dataset.counted){this.dataset.counted=1;try{gtag('event','tour_video_play')}catch(e){}try{fbq('trackCustom','TourVideoPlay')}catch(e){}}"></video>
+</div>
+<script>
+  function openTour() { var m = document.getElementById('tour-modal'), v = document.getElementById('tour-v'); m.hidden = false; document.body.style.overflow = 'hidden'; try { v.play(); } catch (e) {} }
+  function closeTour() { var m = document.getElementById('tour-modal'), v = document.getElementById('tour-v'); v.pause(); m.hidden = true; document.body.style.overflow = ''; }
+  document.getElementById('tour-modal').addEventListener('click', function (e) { if (e.target === this) closeTour(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !document.getElementById('tour-modal').hidden) closeTour(); });
+  document.querySelectorAll('.trade-tile').forEach(function (t) {
+    t.addEventListener('click', function () { try { gtag('event', 'home_trade_tile', { trade: t.getAttribute('data-trade') }); } catch (e) {} });
+  });
+</script>
 
 <!-- WHY (Golden Circle, 2026-11-18): the founder's own feeling, before HOW and WHAT -->
 <div class="why-section" id="why">

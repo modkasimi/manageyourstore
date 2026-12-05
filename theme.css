@@ -171,3 +171,6 @@ footer .site-trades, .footer .site-trades { color: var(--muted) !important; }
 .ms-sticky { background: rgba(255, 255, 255, .97) !important; color: var(--ink) !important; border-top: 1px solid var(--line);
   box-shadow: 0 -6px 20px rgba(10, 59, 54, .10) !important; }
 .ms-sticky span { color: var(--text) !important; }
+/* top bar brand: My Store icon + site name "Manage Your Store" (2026-12-05) */
+.site-bar a.site-bar-home { display: inline-flex; align-items: center; gap: 8px; border: 0 !important; padding: 4px 10px 4px 4px; font-size: 16px; font-weight: 800; letter-spacing: .2px; }
+.site-bar a.site-bar-home img { width: 26px; height: 26px; border-radius: 7px; display: block; }

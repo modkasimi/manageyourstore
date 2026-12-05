@@ -13,7 +13,9 @@
     var home = document.createElement('a');
     home.className = 'site-bar-home';
     home.href = 'index.html';
-    home.innerHTML = '<span aria-hidden="true">&#8962;</span> <span data-en="Home" data-fr="Accueil" data-ar="الرئيسية" data-centered="1">Home</span>';
+    // The site's name with the My Store app icon: says which site this is and promotes the app on every page.
+    home.setAttribute('aria-label', 'Manage Your Store - Home');
+    home.innerHTML = '<img src="assets/pictures/mystore_logo_64.png" alt="" width="26" height="26"> <span>Manage Your Store</span>';
     if (isHome) home.style.visibility = 'hidden';   // keep the layout, no point linking home from home
 
     var label = document.createElement('label');

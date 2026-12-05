@@ -154,6 +154,8 @@ src="https://www.facebook.com/tr?id=1079131717015007&ev=PageView&noscript=1"
         }
 
 
+        /* the outer box is the page itself, not a card: no frame, so no empty strip under the top bar */
+        body > .container { background: transparent !important; border: 0 !important; box-shadow: none !important; margin-top: 10px !important; }
     </style>
 <script src="site-nav.js" defer></script>
 <link rel="stylesheet" href="theme.css">

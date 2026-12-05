@@ -164,5 +164,10 @@ footer .site-trades, .footer .site-trades { color: var(--muted) !important; }
 .pc-hero-pic::before { background: radial-gradient(closest-side, rgba(15, 107, 95, .16), rgba(15, 107, 95, .06) 70%, rgba(15, 107, 95, 0)) !important; }
 .pc-final { background: #fdf3dc !important; border: 1px solid #f1e2bd; }
 .pc-final a.pc-link { color: var(--link) !important; }
-/* tutorial page: "See the whole app" label */
-.tour-video h2 { background: var(--ink) !important; }
+/* last dark-green blocks, made light (2026-12-05) */
+.tour-video h2 { background: #e3f1ec !important; color: var(--ink) !important; border: 1px solid #cfe5dd; }
+.badge, .promo-bar, .container .promo-bar, body p.promo-bar { background: #e3f1ec !important; color: var(--ink) !important;
+  border: 1px solid #cfe5dd; border-inline-start: 5px solid var(--accent) !important; }
+.ms-sticky { background: rgba(255, 255, 255, .97) !important; color: var(--ink) !important; border-top: 1px solid var(--line);
+  box-shadow: 0 -6px 20px rgba(10, 59, 54, .10) !important; }
+.ms-sticky span { color: var(--text) !important; }

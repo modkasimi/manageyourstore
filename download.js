@@ -9,7 +9,7 @@
     mystore: 'https://store-678b8.web.app/MyStore.apk',
     productscount: 'https://store-678b8.web.app/productsCount.apk'
   };
-  var NAMES = { mystore: {en: 'My Store', fr: 'My Store', ar: 'متجري'},
+  var NAMES = { mystore: {en: 'My Store', fr: 'My Store', ar: 'My Store'},
                 productscount: {en: 'productsCount', fr: 'productsCount', ar: 'productsCount'} };
   var T = {
     en: { title: 'Download {app} for Android',

@@ -91,7 +91,7 @@
         var lead = document.createElement('span');
         lead.setAttribute('data-en', 'My Store for:');
         lead.setAttribute('data-fr', 'My Store pour :');
-        lead.setAttribute('data-ar', '«متجري» لـ:');
+        lead.setAttribute('data-ar', '<span dir="rtl"><bdi>My&nbsp;Store</bdi> لـ:</span>');
         lead.setAttribute('data-centered', '1');
         lead.textContent = 'My Store for:';
         line.appendChild(lead);

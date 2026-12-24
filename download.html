@@ -579,7 +579,7 @@ function gtag_report_conversion(url) {
       if (lang === 'ar') document.getElementById('pb-video').hidden = false;   // only the Arabic tutorial exists so far
       var msg = { en: 'Hello, I am on the download page and need help installing My Store.',
                   fr: "Bonjour, je suis sur la page de téléchargement et j'ai besoin d'aide pour installer My Store.",
-                  ar: 'مرحبا، أنا في صفحة التنزيل وأحتاج مساعدة لتثبيت تطبيق متجري.' };
+                  ar: 'مرحبا، أنا في صفحة التنزيل وأحتاج مساعدة لتثبيت تطبيق My Store.' };
       var wa = document.getElementById('pb-wa');
       wa.href = 'https://wa.me/212649864854?text=' + encodeURIComponent(msg[lang] || msg.en);
       wa.addEventListener('click', function () { if (typeof fbq === 'function') fbq('track', 'Contact', {content_name: 'download_phone_whatsapp'}); });

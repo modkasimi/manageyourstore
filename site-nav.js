@@ -20,7 +20,7 @@
 
     var label = document.createElement('label');
     label.className = 'site-bar-lang';
-    label.innerHTML = '<span aria-hidden="true">&#127760;</span>';
+    
     var select = document.createElement('select');
     select.setAttribute('aria-label', 'Language');
     LANGS.forEach(function (l) {
